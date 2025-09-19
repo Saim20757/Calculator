@@ -41,69 +41,65 @@ public class MainActivity extends AppCompatActivity {
         Divide =findViewById(R.id.btnDiv);
 
 
-       add.setOnClickListener(new View.OnClickListener() {
-           @Override
-           public void onClick(View v) {
+        add.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                double firstValue, secValue, ans;
 
-               int firstValue,secValue,ans;
+                firstValue = Double.parseDouble(etFirstValue.getText().toString());
+                secValue = Double.parseDouble(etSecondValue.getText().toString());
 
-               firstValue=Integer.parseInt(etFirstValue.getText().toString());
-               secValue=Integer.parseInt(etSecondValue.getText().toString());
+                ans = firstValue + secValue;
 
-               ans=firstValue + secValue;
-
-               tvAns.setText("Answer is "+ ans);
-
-           }
-       });
+                tvAns.setText("Answer is " + ans);
+            }
+        });
 
         Sub.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                double firstValue, secValue, ans;
 
-                int firstValue,secValue,ans;
+                firstValue = Double.parseDouble(etFirstValue.getText().toString());
+                secValue = Double.parseDouble(etSecondValue.getText().toString());
 
-                firstValue=Integer.parseInt(etFirstValue.getText().toString());
-                secValue=Integer.parseInt(etSecondValue.getText().toString());
+                ans = firstValue - secValue;
 
-                ans=firstValue - secValue;
-
-                tvAns.setText("Answer is "+ ans);
-
+                tvAns.setText("Answer is " + ans);
             }
         });
 
         Mul.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                double firstValue, secValue, ans;
 
-                int firstValue,secValue,ans;
+                firstValue = Double.parseDouble(etFirstValue.getText().toString());
+                secValue = Double.parseDouble(etSecondValue.getText().toString());
 
-                firstValue=Integer.parseInt(etFirstValue.getText().toString());
-                secValue=Integer.parseInt(etSecondValue.getText().toString());
+                ans = firstValue * secValue;
 
-                ans=firstValue * secValue;
-
-                tvAns.setText("Answer is "+ ans);
-
+                tvAns.setText("Answer is " + ans);
             }
         });
 
         Divide.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                double firstValue, secValue, ans;
 
-                int firstValue,secValue,ans;
+                firstValue = Double.parseDouble(etFirstValue.getText().toString());
+                secValue = Double.parseDouble(etSecondValue.getText().toString());
 
-                firstValue=Integer.parseInt(etFirstValue.getText().toString());
-                secValue=Integer.parseInt(etSecondValue.getText().toString());
-
-                ans=firstValue / secValue;
-
-                tvAns.setText("Answer is "+ ans);
-
+                if (secValue == 0) {
+                    tvAns.setText("Error: Division by zero");
+                } else {
+                    ans = firstValue / secValue;
+                    tvAns.setText("Answer is " + ans);
+                }
             }
         });
+
 
 
     }
