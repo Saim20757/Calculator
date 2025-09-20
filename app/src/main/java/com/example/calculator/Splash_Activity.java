@@ -1,5 +1,6 @@
 package com.example.calculator;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -20,24 +21,28 @@ public class Splash_Activity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        getSupportActionBar().hide();
 
         Thread thread =new Thread()
         {
             @Override
             public void run() {
                 try {
+                    sleep(400);
 
                 }
-                catch ()
+                catch (Exception e)
                 {
-
+                    e.printStackTrace();
                 }
                 finally
                 {
+                    Intent intent= new Intent(Splash_Activity.this , MainActivity.class);
+                    startActivity(intent);
 
                 }
             }
-        };
+        };thread.start();
 
     }
 }
